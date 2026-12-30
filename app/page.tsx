@@ -34,7 +34,7 @@ export default function Page() {
         <Toolkit />
         <Philosophy />
       </main>
-      <Footer />
+      <Footer id="contact" />
     </>
   );
 }

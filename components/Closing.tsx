@@ -37,9 +37,9 @@ export function Philosophy() {
   );
 }
 
-export function Footer() {
+export function Footer({ id }: { id?: string }) {
   return (
-    <footer id="contact" className="footer">
+    <footer id={id} className="footer">
       <div className="band band--footer" aria-hidden="true">
         <Pixel name="blocks-band" width={96} height={7} />
       </div>

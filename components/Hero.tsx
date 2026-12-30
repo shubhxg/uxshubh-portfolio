@@ -1,18 +1,11 @@
 import { links, site } from "@/content/site";
+import { Nav } from "./Nav";
 import { Anchor, Icon, Pixel } from "./ui";
 
 export function Hero() {
   return (
     <>
-      <nav className="nav" aria-label="Primary">
-        <div className="nav__pill">
-          <a href="#about" className="is-active">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#toolkit">Toolkit</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
+      <Nav />
 
       <header className="hero">
         <div className="hero__art" aria-hidden="true">

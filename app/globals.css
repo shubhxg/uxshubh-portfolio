@@ -74,8 +74,15 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-ra
 .btn--lg { min-height: 48px; padding: 0 21px 0 25px; font-size: 15px; gap: 10px; }
 
 /* ---------- Nav ---------- */
-.nav { display: flex; justify-content: center; padding: 28px 16px 0; }
-.nav__pill { display: flex; gap: 1px; padding: 6px; border-radius: 999px; background: #f8f8f8; font-size: 14px; }
+/* Sits 28px down at the top of the page, then sticks 12px from the edge. */
+.nav {
+  position: sticky; top: -16px; z-index: 10;
+  display: flex; justify-content: center; padding: 28px 16px 0;
+  pointer-events: none; transition: transform .25s ease;
+}
+.nav.is-hidden:not(:has(:focus-visible)) { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+.nav__pill { pointer-events: auto; display: flex; gap: 1px; padding: 6px; border-radius: 999px; background: #f8f8f8; font-size: 14px; }
 .nav__pill a { padding: 8px 14px; border-radius: 999px; color: var(--nav-muted); text-decoration: none; }
 .nav__pill a:hover { color: var(--ink); }
 .nav__pill .is-active { background: var(--paper); color: var(--ink); font-weight: 500; }
@@ -221,7 +228,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-ra
 }
 
 @media (max-width: 760px) {
-  .nav { padding-top: 20px; }
+  .nav { top: -8px; padding-top: 20px; }
   .nav__pill { padding: 5px; font-size: 13px; }
   .nav__pill a { padding-inline: clamp(3px, calc(10vw - 28px), 14px); }
 

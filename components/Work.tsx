@@ -1,7 +1,6 @@
-import Image from "next/image";
-import { links, projects } from "@/content/site";
-import hawk from "@/images/hawk.webp";
-import side from "@/images/placecloud-side.webp";
+import Link from "next/link";
+import { featured, links } from "@/content/site";
+import { ProjectGrid } from "./ProjectGrid";
 import { Anchor, Icon } from "./ui";
 
 export function Work() {
@@ -24,36 +23,10 @@ export function Work() {
         </div>
       </div>
 
-      <div className="projects">
-        {projects.map((p) => (
-          <article key={p.slug} className={`project project--${p.slug}${p.wide ? " project--wide" : ""}`}>
-            {p.slug === "placecloud" && (
-              <div className="placecloud-extras" aria-hidden="true">
-                <Image className="side side--left" src={side} alt="" sizes="860px" />
-                <Image className="side side--right" src={side} alt="" sizes="860px" />
-                <Image className="hawk" src={hawk} alt="" sizes="108px" />
-              </div>
-            )}
-            <div className="project__shot">
-              <Image
-                src={p.image}
-                alt={p.alt}
-                sizes={
-                  p.slug === "hisaab" || p.slug === "lumifaith"
-                    ? "(max-width: 700px) 180vw, (max-width: 1088px) 95vw, 1040px"
-                    : p.wide
-                      ? "(max-width: 1088px) 95vw, 1040px"
-                      : "(max-width: 700px) 95vw, (max-width: 1088px) 46vw, 506px"
-                }
-              />
-            </div>
-            <div className="project__head">
-              <h3>{p.name}</h3>
-              <span>{p.kind}</span>
-            </div>
-            <p>{p.blurb}</p>
-          </article>
-        ))}
+      <ProjectGrid projects={featured} />
+
+      <div className="more">
+        <Link className="btn btn--dark" href="/projects">More projects</Link>
       </div>
     </section>
   );

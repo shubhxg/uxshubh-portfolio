@@ -1,7 +1,9 @@
 import type { StaticImageData } from "next/image";
+import crew from "@/images/crew.webp";
 import hisaab from "@/images/hisaab.webp";
 import lumifaith from "@/images/lumifaith.webp";
 import moments from "@/images/moments.webp";
+import pebble from "@/images/pebble.webp";
 import placecloud from "@/images/placecloud.webp";
 import podcast from "@/images/podcast.webp";
 
@@ -75,10 +77,13 @@ export type Project = {
   blurb: string;
   image: StaticImageData;
   alt: string;
+  /** Where the project name links to, if anywhere. */
+  href?: string;
   /** Full-width card. Leave out for half-width cards, which sit in pairs. */
   wide?: boolean;
 };
 
+/** Every project, in order. The first four show on the home page. */
 export const projects: Project[] = [
   {
     slug: "placecloud",
@@ -88,6 +93,48 @@ export const projects: Project[] = [
       "Paid location guides, shoot bookings and gear lists for photographers and travel guides, all from one link.",
     image: placecloud,
     alt: "PlaceCloud landing page: the headline “Your best spots, finally paid for” above an illustrated mountain range",
+    wide: true,
+  },
+  {
+    slug: "lumifaith",
+    name: "LumiFaith App",
+    kind: "Mobile app",
+    blurb:
+      "LumiFaith is a faith companion app that helps people build a daily habit of prayer, reflection and gratitude. It brings Scripture, journaling and gentle AI guidance together in one quiet space. The goal was to make spiritual reflection feel as warm and personal as a handwritten journal.",
+    image: lumifaith,
+    alt: "A row of LumiFaith app screens: onboarding, premium plans, home, gratitude journal and library",
+    wide: true,
+  },
+  {
+    slug: "crew",
+    name: "Crew",
+    kind: "Mac app",
+    href: "https://github.com/shubhxg/crew",
+    blurb:
+      "Run a whole crew of AI agents from one friendly Mac app. Give the lead one goal and it picks the team, splits the work and checks every result, then comes to you for the decisions.",
+    image: crew,
+    alt: "Three Crew windows. In front, the lead agent asks which landing page direction to build, next to its plan and team",
+    wide: true,
+  },
+  {
+    slug: "pebble",
+    name: "Pebble",
+    kind: "Web app",
+    href: "https://github.com/shubhxg/Pebble",
+    blurb:
+      "22 hand-picked tools for everyday files, from photo editing to merging PDFs. Free, no sign-up, and nothing gets uploaded: everything runs in your browser.",
+    image: pebble,
+    alt: "Two Pebble windows: the home screen with its illustrated tool cards, and the color palette generator behind it",
+    wide: true,
+  },
+  {
+    slug: "hisaab",
+    name: "Hisaab",
+    kind: "Mobile app",
+    blurb:
+      "Split the bill by who had what: scan it, tap names onto dishes, and everyone pays their share by UPI.",
+    image: hisaab,
+    alt: "Four Hisaab app screens with friendly 3D characters: splash, welcome, a dessert roulette wheel and the home screen",
     wide: true,
   },
   {
@@ -108,27 +155,9 @@ export const projects: Project[] = [
     image: podcast,
     alt: "Two podcast app screens: a home feed of trending shows, and an episode player",
   },
-  {
-    slug: "hisaab",
-    name: "Hisaab",
-    kind: "Mobile app",
-    blurb:
-      "Split the bill by who had what: scan it, tap names onto dishes, and everyone pays their share by UPI.",
-    image: hisaab,
-    alt: "Four Hisaab app screens with friendly 3D characters: splash, welcome, a dessert roulette wheel and the home screen",
-    wide: true,
-  },
-  {
-    slug: "lumifaith",
-    name: "LumiFaith App",
-    kind: "Mobile app",
-    blurb:
-      "LumiFaith is a faith companion app that helps people build a daily habit of prayer, reflection and gratitude. It brings Scripture, journaling and gentle AI guidance together in one quiet space. The goal was to make spiritual reflection feel as warm and personal as a handwritten journal.",
-    image: lumifaith,
-    alt: "A row of LumiFaith app screens: onboarding, premium plans, home, gratitude journal and library",
-    wide: true,
-  },
 ];
+
+export const featured = projects.slice(0, 4);
 
 export const toolkit = [
   { group: "Design", tools: "Figma · FigJam · Framer" },

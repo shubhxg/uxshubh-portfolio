@@ -113,7 +113,7 @@ export const projects: Project[] = [
     blurb:
       "Run a whole crew of AI agents from one friendly Mac app. Give the lead one goal and it picks the team, splits the work and checks every result, then comes to you for the decisions.",
     image: crew,
-    alt: "Three Crew windows. In front, the lead agent asks which landing page direction to build, next to its plan and team",
+    alt: "Crew: a researcher, a designer and a developer agent working together in one chat, next to who is doing what and the files changed",
     wide: true,
   },
   {
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     blurb:
       "22 hand-picked tools for everyday files, from photo editing to merging PDFs. Free, no sign-up, and nothing gets uploaded: everything runs in your browser.",
     image: pebble,
-    alt: "Two Pebble windows: the home screen with its illustrated tool cards, and the color palette generator behind it",
+    alt: "Pebble home screen: a drop zone for any file above illustrated cards for the photo editor, PDF editor and JSON formatter",
     wide: true,
   },
   {

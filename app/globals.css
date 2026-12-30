@@ -1,0 +1,263 @@
+/* ---------- Tokens ---------- */
+:root {
+  --paper: #fff;
+  --ink: #1c1c1a;
+  --text: #55554f;
+  --muted: #66665f;
+  --nav-muted: #5f5f58;
+  --slate: #4c5a66;
+  --line: #eceae4;
+  --line-strong: #e4e2dc;
+  --blue: #0052f4;
+  --grass: #7db54e;
+  --soil: #3f3016;
+
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+  --hand: var(--font-hand), cursive;
+  --gutter: 24px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd { margin: 0; font-size: inherit; font-weight: inherit; }
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:any-link:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+.col { width: 100%; max-width: 640px; margin-inline: auto; padding-inline: var(--gutter); }
+.label { margin-bottom: 20px; font-size: 15px; font-weight: 600; }
+.eyebrow { font-size: 14px; color: var(--muted); }
+
+.icon {
+  flex: none; width: 15px; height: 15px;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-link { white-space: nowrap; }
+.icon-link .icon { display: inline-block; width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px; color: var(--ink); }
+
+/* ---------- Buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 21px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--paper);
+  font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease;
+}
+.btn:any-link:hover { background: #f6f5f2; }
+.btn--dark { padding: 0 16px 0 21px; background: var(--ink); border-color: var(--ink); color: #fafaf8; }
+.btn--dark:any-link:hover, .btn--talk:any-link:hover { background: #33332f; }
+.btn--talk {
+  padding: 0 33px; border: 0; background: #111; color: #fafaf8;
+  box-shadow: inset 0 4px 0 rgb(255 255 255 / .2);
+}
+.btn--resume { padding: 0 19px 0 21px; gap: 9px; border-bottom-width: 2px; }
+.btn--lg { min-height: 48px; padding: 0 21px 0 25px; font-size: 15px; gap: 10px; }
+
+/* ---------- Nav ---------- */
+.nav { display: flex; justify-content: center; padding: 28px 16px 0; }
+.nav__pill { display: flex; gap: 1px; padding: 6px; border-radius: 999px; background: #f8f8f8; font-size: 14px; }
+.nav__pill a { padding: 8px 14px; border-radius: 999px; color: var(--nav-muted); text-decoration: none; }
+.nav__pill a:hover { color: var(--ink); }
+.nav__pill .is-active { background: var(--paper); color: var(--ink); font-weight: 500; }
+
+/* ---------- Hero ---------- */
+.hero { display: flex; gap: 72px; width: 100%; max-width: 1210px; margin-inline: auto; padding: 107.5px var(--gutter) 0; }
+.hero__art { position: relative; flex: none; width: 341px; aspect-ratio: 341 / 480; margin-top: 3.6px; }
+.hero__art img { position: absolute; }
+.hero__bird-1 { left: 0; top: 0; width: 18.97%; }
+.hero__bird-2 { left: 25.87%; top: 8.17%; width: 14.22%; }
+.hero__flower { left: 15.51%; top: 5.08%; width: 84.49%; }
+.hero__text { flex: 1; min-width: 0; }
+.display {
+  max-width: 640px; margin-top: 20px;
+  font: 400 64px/1.05 var(--serif); letter-spacing: -.01em;
+}
+.hand, .blue { color: var(--blue); }
+.hand { font-family: var(--hand); }
+.hero__lede { max-width: 480px; margin-top: 22px; color: var(--text); }
+.hero .actions { margin-top: 28px; }
+
+/* Strip of blue pixel blocks. 96 blocks wide, so each is 15px at 1440. */
+.band { height: max(62px, 6.597vw); margin-top: 59.6px; overflow: hidden; }
+.band img { width: max(100%, 940px); max-width: none; margin-left: calc(50% - max(50%, 470px)); }
+
+/* ---------- About, stats, experience ---------- */
+/* Artwork runs off the page edges, so each section clips it sideways. */
+.story, .work, .footer__scene { overflow-x: clip; }
+.story { position: relative; padding-top: 124px; }
+.about { color: var(--text); }
+.about .label { color: var(--ink); }
+.about p + p { margin-top: 20px; }
+.about p:last-child { margin-right: -4px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 56px; }
+.stat { min-height: 159px; padding: 21px 21px 20px; border: 1px solid var(--line); border-radius: 18px; }
+.stat p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.stat .stat__num { height: 44px; margin-bottom: 10px; font: 700 54px/44px var(--hand); color: var(--ink); white-space: nowrap; }
+.stat--grey { padding: 21px; border: 0; background: #f5f5f5; }
+.stat--grey p { color: var(--slate); }
+
+.experience { padding-top: 88px; }
+.experience .label { margin-bottom: 8px; }
+.job { padding: 20px 0; border-top: 1px solid var(--line); }
+.job:last-of-type { border-bottom: 1px solid var(--line); }
+.job__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+.job__head h3 { font-weight: 500; }
+.job__head span, .job__role { font-size: 15px; color: var(--muted); }
+.job p { margin: 10px -4px 0 0; font-size: 15px; color: var(--text); }
+
+.face { position: absolute; left: calc(50% - 548px); top: 200px; width: 77px; transform: rotate(-10deg); }
+.tree { position: absolute; left: calc(50% + 419.7px); top: 187.7px; width: 668.4px; }
+.tree__bird { position: absolute; left: 6.93%; top: 77.64%; width: 9.575%; }
+
+/* ---------- Work ---------- */
+.work { padding: 88px var(--gutter) 0; }
+.work .col { max-width: 592px; padding: 0; }
+.work .col > p { color: var(--text); }
+.title { margin-bottom: 12px; font: 400 40px/1.1 var(--serif); }
+
+.projects {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px;
+  max-width: 1040px; margin: 47px auto 0;
+}
+.project { position: relative; min-width: 0; }
+.project--wide { grid-column: 1 / -1; }
+.project__shot { position: relative; border-radius: 18px; overflow: hidden; background: #f4f3ef; }
+.project__shot::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; }
+.project__shot img { width: 100%; }
+.project--placecloud .project__shot img { aspect-ratio: 1040 / 631.3; object-fit: cover; }
+.project__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; margin-top: 14px; }
+.project__head h3 { font-weight: 600; }
+.project__head span { font-size: 13px; color: var(--muted); }
+.project p { margin-top: 4px; font-size: 15px; color: var(--text); }
+
+/* Tilted card peeking out from behind the podcast shot */
+.project--podcast::before {
+  content: ""; position: absolute; top: 13.5px; left: 18.6px; width: 100%; aspect-ratio: 506 / 348.4;
+  border-radius: 18px; background: #f4f4f4; transform: rotate(3.05deg);
+}
+
+/* Tilted PlaceCloud pages running off both sides, and the hawk */
+.placecloud-extras { position: absolute; inset: 0; }
+.placecloud-extras img { position: absolute; max-width: none; }
+.side {
+  top: 11.5px; left: 50%; width: 860px; height: 611px; object-fit: cover;
+  border-radius: 54px; box-shadow: 0 2px 3px rgb(0 0 0 / .22);
+}
+.side--left { top: 7.5px; transform: translateX(-1439.8px) rotate(1deg); }
+.side--right { transform: translateX(562.9px) rotate(1deg); }
+.hawk { left: -52px; top: -48px; width: 108px; z-index: 1; }
+
+/* ---------- Toolkit ---------- */
+.toolkit { padding-top: 130px; }
+.tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 25px; padding: 15px 0 13px; border-top: 1px solid var(--line); }
+.tools:last-child { min-height: 79.5px; border-bottom: 1px solid var(--line); }
+.tools dt { width: 110px; font-size: 14px; color: var(--muted); }
+.tools dd { flex: 1 1 300px; font-size: 15px; }
+.toolkit > p { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Philosophy ---------- */
+.philosophy { max-width: 860px; margin-inline: auto; padding: 120px var(--gutter) 0; text-align: center; }
+.philosophy__quote { margin-top: 18px; font: 400 46px/1.15 var(--serif); }
+.philosophy em { font-family: var(--font-serif-italic), Georgia, serif; }
+.garden { width: 696px; margin: 40px auto 0; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 322px; }
+.band--footer { height: max(54px, 5.833vw); margin-top: 0; }
+.band--footer img { margin-top: max(-.74vw, -10.7px); }
+.footer__scene { position: relative; }
+.footer__inner { position: relative; z-index: 1; max-width: 640px; margin-inline: auto; padding: 72px var(--gutter) 97px; text-align: center; }
+.footer__title { font: 400 56px/1.05 var(--serif); }
+.footer__inner > p { margin-top: 18px; color: var(--slate); }
+.footer .btn--lg { margin-top: 30px; }
+.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20.6px; margin-top: 28px; font-size: 14px; }
+.footer__bird-1 { position: absolute; right: 18.5px; top: 24px; width: 55px; }
+.footer__bird-2 { position: absolute; right: 88px; top: 54.6px; width: 30px; }
+.footer__flower { position: absolute; left: max(24px, calc(50% - 595px)); bottom: -45px; width: 64px; }
+.footer__shubh { position: absolute; left: calc(50% + 310.2px); bottom: -11.5px; width: 439.6px; max-width: none; }
+.footer__ground { position: relative; height: 20px; background: var(--grass); }
+.footer__base { position: relative; background: var(--soil); color: #fff; font-size: 13px; }
+.footer__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; max-width: 640px; margin-inline: auto; padding: 20px var(--gutter); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1240px) {
+  /* Not enough room beside the text, so Shubh sits under it instead */
+  .footer__inner { padding-bottom: 48px; }
+  .footer__shubh { position: relative; left: auto; bottom: auto; width: min(400px, 88vw); margin: 0 auto -10px; }
+}
+
+@media (max-width: 1160px) {
+  .side { display: none; }
+  .hawk { left: -16px; top: -36px; width: 76px; }
+}
+
+@media (max-width: 1079px) {
+  .hero { gap: 48px; padding-top: 80px; }
+  .hero__art { width: 30vw; }
+  .display { font-size: clamp(44px, 5.8vw, 62px); }
+  .face { position: static; width: 60px; margin-bottom: 16px; }
+  .tree { position: relative; left: auto; top: auto; width: min(320px, 78vw); margin: 56px auto 0; }
+}
+
+@media (max-width: 760px) {
+  .nav { padding-top: 20px; }
+  .nav__pill { padding: 5px; font-size: 13px; }
+  .nav__pill a { padding-inline: clamp(3px, calc(10vw - 28px), 14px); }
+
+  .hero { flex-direction: column; gap: 28px; padding-top: 40px; }
+  .hero__art { width: 184px; margin: 0 auto; }
+  .display { margin-top: 14px; font-size: clamp(38px, 11.6vw, 54px); }
+  .hero__lede { margin-top: 18px; }
+  .band { margin-top: 40px; }
+
+  .story { padding-top: 64px; }
+  .about p, .job p { margin-right: 0; }
+  .about p:last-child { margin-right: 0; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 40px; }
+  .stat { min-height: 0; }
+  .stat--grey { grid-column: 1 / -1; }
+  .experience, .work { padding-top: 64px; }
+
+  .hawk { left: -18px; top: -38px; width: 60px; }
+  .title { font-size: 34px; }
+  .projects { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 44px; }
+  /* Wide rows of phones would shrink to nothing, so crop in on them */
+  .project--hisaab img, .project--lumifaith img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .project--hisaab img { object-position: 38% 50%; }
+  .project--lumifaith img { object-position: 42% 50%; }
+
+  .toolkit { padding-top: 72px; }
+  .tools:last-child { min-height: 0; }
+  .tools dd { flex-basis: 220px; }
+  .philosophy { padding-top: 80px; }
+  .philosophy__quote { margin-top: 14px; font-size: clamp(30px, 8.6vw, 46px); }
+  .garden { width: 100%; margin-top: 32px; }
+
+  .footer { margin-top: 96px; }
+  .footer__inner { padding: 64px var(--gutter) 40px; }
+  .footer__title { font-size: clamp(36px, 10.4vw, 56px); }
+  .footer__bird-1 { top: 16px; width: 44px; }
+  .footer__bird-2 { top: 38px; width: 26px; }
+  .footer__flower { display: none; }
+}

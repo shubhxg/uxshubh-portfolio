@@ -25,10 +25,20 @@ export function Story() {
         <p>
           Say hi on <IconLink icon="x" href={links.twitter}>Twitter</IconLink>, connect on{" "}
           <IconLink icon="linkedin" href={links.linkedin}>LinkedIn</IconLink>, browse{" "}
-          <IconLink icon="dribbble" href={links.dribbble}>Dribbble</IconLink> and{" "}
-          <IconLink icon="behance" href={links.behance}>Behance</IconLink>, see my code on{" "}
-          <IconLink icon="github" href={links.github}>GitHub</IconLink>, or read my{" "}
-          <IconLink icon="file" href={links.resume}>résumé</IconLink>.
+          {links.dribbble && (
+            <>
+              <IconLink icon="dribbble" href={links.dribbble}>Dribbble</IconLink> and{" "}
+            </>
+          )}
+          <IconLink icon="behance" href={links.behance}>Behance</IconLink>,{" "}
+          {!links.resume && "or "}see my code on{" "}
+          <IconLink icon="github" href={links.github}>GitHub</IconLink>
+          {links.resume && (
+            <>
+              , or read my <IconLink icon="file" href={links.resume}>résumé</IconLink>
+            </>
+          )}
+          .
         </p>
       </section>
 

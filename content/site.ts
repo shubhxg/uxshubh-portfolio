@@ -8,8 +8,8 @@ import podcast from "@/images/podcast.webp";
 /*
  * Everything you are likely to edit lives in this file.
  *
- * Links left as "" are still to be filled in. They show on the page exactly
- * as designed, but do nothing when clicked until a URL is added here.
+ * Dribbble and the résumé are hidden while their link is "". Add a URL and
+ * they appear everywhere they belong.
  */
 
 export const site = {
@@ -21,18 +21,16 @@ export const site = {
     "Shubh is a product designer in Bareilly, India, who started as a developer. 60+ apps, web apps and landing pages designed in the last two years.",
 };
 
-/** Your email address, e.g. "hello@example.com". */
-export const email = "";
+export const email = "ux.shubhsharma@gmail.com";
 
 export const links = {
   linkedin: "https://in.linkedin.com/in/shubhsharma19",
-  twitter: "",
+  twitter: "https://x.com/shubhstwt",
   dribbble: "",
-  behance: "",
+  behance: "https://www.behance.net/uxshubh",
   github: "https://github.com/shubhxg",
   resume: "", // put the PDF in /public and use "/resume.pdf"
-  buildmvpfast: "",
-  kidjig: "",
+  buildmvpfast: "https://buildmvpfa.st",
 };
 
 export type Job = {
@@ -59,7 +57,6 @@ export const jobs: Job[] = [
   },
   {
     title: "Kidjig Tech",
-    href: links.kidjig,
     when: "May 2024 – Feb 2025",
     role: "UI/UX Design Intern",
     body: "Wireframes and interface design in a startup team, learning how design decisions become real products.",

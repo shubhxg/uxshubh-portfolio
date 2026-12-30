@@ -36,10 +36,12 @@ export function Hero() {
           </p>
           <div className="actions">
             <a className="btn btn--talk" href="#contact">Let’s talk</a>
-            <Anchor className="btn btn--resume" href={links.resume}>
-              <Icon name="file" />
-              Résumé
-            </Anchor>
+            {links.resume && (
+              <Anchor className="btn btn--resume" href={links.resume}>
+                <Icon name="file" />
+                Résumé
+              </Anchor>
+            )}
           </div>
         </div>
       </header>

@@ -49,17 +49,17 @@ export function Footer() {
           <Pixel className="footer__bird-2" name="bird-flying" width={11} height={5} />
           <h2 className="footer__title">Have an interesting idea or product to work on?</h2>
           <p>Let’s connect and create something meaningful.</p>
-          <Anchor className="btn btn--dark btn--lg" href={email && `mailto:${email}`}>
+          <Anchor className="btn btn--dark btn--lg" href={`mailto:${email}`}>
             <Icon name="mail" />
-            {email || "[your@email.com]"}
+            {email}
           </Anchor>
           <div className="footer__links">
             <Anchor href={links.linkedin}>LinkedIn</Anchor>
             <Anchor href={links.twitter}>Twitter</Anchor>
-            <Anchor href={links.dribbble}>Dribbble</Anchor>
+            {links.dribbble && <Anchor href={links.dribbble}>Dribbble</Anchor>}
             <Anchor href={links.behance}>Behance</Anchor>
             <Anchor href={links.github}>GitHub</Anchor>
-            <Anchor href={links.resume}>Résumé</Anchor>
+            {links.resume && <Anchor href={links.resume}>Résumé</Anchor>}
           </div>
         </div>
         <Pixel className="footer__flower" name="flower-blue" width={16} height={30} />
@@ -69,7 +69,7 @@ export function Footer() {
       <div className="footer__base">
         <div className="footer__meta">
           <span>© 2026 Shubh</span>
-          <span>Handmade in plain HTML &amp; CSS</span>
+          <span>Built with love and human touch</span>
         </div>
       </div>
     </footer>

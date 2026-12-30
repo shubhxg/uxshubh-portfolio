@@ -13,8 +13,8 @@ npm run build   # production build
 
 ## Edit it
 
-- **Text, links, jobs, projects:** `content/site.ts`. Links set to `""` are
-  still to be filled in. They look right but do nothing until you add a URL.
+- **Text, links, jobs, projects:** `content/site.ts`. Dribbble and the
+  résumé stay hidden until you add their link.
 - **Résumé:** put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`.
 - **Project images:** `images/`. Next.js resizes and compresses them.
 - **Styles:** `app/globals.css`, with colours at the top and small-screen rules

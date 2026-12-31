@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import { siteUrl } from "@/content/url";
 import "./globals.css";
@@ -47,7 +49,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       className={`${sans.variable} ${serif.variable} ${serifItalic.variable} ${hand.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Suspense>
+          <SmoothScroll />
+        </Suspense>
+      </body>
     </html>
   );
 }
